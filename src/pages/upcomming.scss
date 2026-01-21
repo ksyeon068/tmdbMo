@@ -1,0 +1,58 @@
+.upCommingDetai{
+    margin-top: 150px;
+    h2{
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .loding{text-align: center;}
+    .upCommingDetailData{
+        width: 80%;
+        margin: 0 auto;
+        box-shadow: 0 0 20px #000;
+        padding: 50px;
+        .detailImgBox{
+            display: flex;
+            justify-content: center;
+            img{}
+        }
+        .detailTextBox{
+            line-height: 200%;
+            margin-top: 50px;
+            .textBoxTitle{
+                font-size: 18px;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            .textBoxOriginal_title{
+                font-size: 14px;
+                color: #333;
+                margin-bottom: 20px;
+            }
+            .textBoxTagline{margin-bottom: 10px;}
+            .textBoxOverview{margin-bottom: 20px;}
+            .textBoxRelease_date{}
+            .textBoxVote_average{}
+            .textBoxVote_count{}
+            .textBoxPopularity{}
+            .textBoxStatus{}
+            .textBoxRuntime{}
+            .textBoxProduction_companies{
+                display: flex;
+                
+                >span{}
+                >div{
+                    display: flex;
+                    flex-direction: column;
+                    >span{}
+                }
+            }
+            .textBoxGenres{
+                display: flex;
+                >span{}
+                >div{
+                    >span{margin-right: 10px; color: red;}
+                }
+            }
+        }
+    }
+}
