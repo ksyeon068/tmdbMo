@@ -1,26 +1,30 @@
 import {useState, useEffect} from 'react';
 import axios from 'axios';
-import{Link} from 'react-router-dom';
-
+import {Link} from 'react-router-dom';
 import { IoSearch } from "react-icons/io5";
+
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/free-mode';
+
+
 import './home.scss';
 
 // import required modules
-import { Autoplay, FreeMode} from 'swiper/modules';
+import { Autoplay, FreeMode } from 'swiper/modules';
 
 const Home = () => {
-    const apikey=import.meta.env.VITE_API_KEY;
+    const apikey=import.meta.env.VITE_API_KEY;;
+
     const [appMovie, setAppMovie] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [randomMovie, setRandomMovie] = useState(null);
+    const [randomMovie, setRandoMovie]=useState(null);
     const [recommend, setRecommend] = useState([])
     const [visibleMovies, setVisibleMovies]=useState(5)
     const [searchWord, setSearchWord]=useState('')
+
 
 
     const search = () => {
@@ -29,32 +33,32 @@ const Home = () => {
             console.log(rs.data.results)
             setAppMovie(rs.data.results)
         })
-         .catch((error)=>{
+        .catch((error)=>{
             console.error("검색 중 오류 발생 : ", error)
         })
     }
 
-    const handleKeyPress=(a)=>{
-        if(a.key==="Enter"){
+    const handleKeyPress= (e) =>{
+        if(e.key==="Enter") {
             search()
         }
     }
 
-
     const getMovies = async () => {
         try{
-        const response= await axios.get(`https://api.themoviedb.org/3/discover/movie?api_key=${apikey}}&language=ko) `);
-        const res= await axios.get(`https://api.themoviedb.org/3/movie/500/recommendations?api_key=${apikey}}&language=ko) `)    
-        setAppMovie(response.data.results);
-        setRecommend(res.data.results);
-            console.log(response)
+            const response= await axios.get(`https://api.themoviedb.org/3/discover/movie?api_key=${apikey}&language=ko) `);
+            const res= await axios.get(`https://api.themoviedb.org/3/movie/500/recommendations?api_key=${apikey}&language=ko-KR`)
+            setAppMovie(response.data.results);
+            setRecommend(res.data.results);
+            /* console.log(response) */
+            console.log(res)
             const movies=response.data.results;
             if(movies.length > 0){
                 const randomIndex=Math.floor(Math.random()*movies.length)
-                setRandomMovie(movies[randomIndex])/* 변경할때마다 랜덤하게 */
-                console.log(setRandomMovie)
+                setRandoMovie(movies[randomIndex])
+                
             }
-            setIsLoading(false)
+           setIsLoading(false)
 
         }catch(err){
             console.log(err)
@@ -66,20 +70,20 @@ const Home = () => {
     },[])
     return (
         <div className='home'>
-            {
+           {
                 isLoading ? (
-                    <p className='loding'>로딩중......</p>
+                    <p className="loding">로딩중.....</p>
                 ) : (
                     <div className="upMovie">
                         <div className="upComingImg">
-                            {randomMovie && <img src={`https://image.tmdb.org/t/p/original${randomMovie.backdrop_path}`} />} {/* &&=이 값이 있으면 실행해 */}
+                            {randomMovie && <img src={`https://image.tmdb.org/t/p/original${randomMovie.backdrop_path}`}/>} {/* &&=이 값이 있으면 실행해 */}
                         </div>
                         <div className="upComingInfo">
                             <div className="upInfoText">
                                 <p className="title">제목 : {randomMovie.original_title}</p>
                                 <p className="overview">개요 : {randomMovie.overview}</p>
                                 <p className="release_date">개봉일 : {randomMovie.release_date}</p>
-                                <p className="vote_average">평점 : {Math.round(randomMovie.vote_average)}</p>
+                                <p className="vote_average">평점 : {randomMovie.vote_average}</p>
                                 <p className="vote_count">좋아요 : {randomMovie.vote_count}</p>
                             </div>
                         </div>
